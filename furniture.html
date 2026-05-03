@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangrui Furniture | Commercial Project Furniture Customization</title>
+    <meta name="description" content="Tangrui Furniture: Customized furniture for office, school, medical, apartment, maternity room, furniture disassembly & recycling.">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 深橙原木色系 */
+        :root {
+            --wood-main: #E67E22;
+            --wood-dark: #BF6619;
+            --wood-light: #F8E1C7;
+            --wood-bg: #FFF9F2;
+            --white: #ffffff;
+            --gray: #333333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        body {
+            color: var(--gray);
+            background: var(--wood-bg);
+            line-height: 1.8;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* 导航 */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 12px 0;
+        }
+
+        .head-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 80px;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 17px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--wood-main);
+        }
+
+        .lang {
+            padding: 7px 18px;
+            background: var(--wood-main);
+            color: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        /* 现代办公BANNER */
+        .banner {
+            width: 100%;
+            height: 460px;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                        url('https://picsum.photos/id/1060/1920/600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .banner h1 {
+            font-size: 44px;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .banner p {
+            font-size: 19px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .banner-btn {
+            padding: 14px 36px;
+            background: var(--wood-main);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .banner-btn:hover {
+            background: var(--wood-dark);
+        }
+
+        /* 通用标题 */
+        .section {
+            padding: 55px 0;
+        }
+
+        .sec-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--wood-dark);
+            margin-bottom: 12px;
+        }
+
+        .sec-desc {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* 关于唐瑞 */
+        .about {
+            background: #fff;
+            padding: 55px 0;
+        }
+        .about-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .about-img {
+            width: 380px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        .about-text {
+            flex: 1;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        /* 服务领域 */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+        .service-text {
+            padding: 25px;
+            text-align: center;
+        }
+        .service-text h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--wood-dark);
+            margin-bottom: 10px;
+        }
+
+        /* 工程定制案例 */
+        .case {
+            background: #fff;
+            padding: 60px 0;
+        }
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .case-card {
+            background: var(--wood-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .case-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+        .case-text {
+            padding: 22px;
+        }
+        .case-text h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--wood-dark);
+            margin-bottom: 6px;
+        }
+        .case-text p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 企业优势 */
+        .advantage {
+            background: var(--wood-bg);
+            padding: 55px 0;
+        }
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+        .adv-item {
+            padding: 20px;
+        }
+        .adv-item i {
+            font-size: 40px;
+            color: var(--wood-main);
+            margin-bottom: 15px;
+        }
+        .adv-item h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--wood-dark);
+            margin-bottom: 8px;
+        }
+
+        /* 联系我们 */
+        .contact {
+            background: var(--wood-dark);
+            color: #fff;
+            padding: 40px 0;
+        }
+        .contact .container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .contact-item i {
+            font-size: 22px;
+            color: var(--wood-light);
+        }
+
+        /* 品牌联动 */
+        .brand-link {
+            background: #2C2C2C;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .brand-link a {
+            color: #F9BC8F;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1A1A1A;
+            color: #ccc;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .en { display: none; }
+        .zh { display: block; }
+
+        @media (max-width:768px){
+            .nav{display:none;}
+            .about-row{flex-direction:column;}
+            .about-img{width:100%;height:auto;}
+            .service-grid,.case-grid,.adv-grid{grid-template-columns:1fr;}
+            .contact .container{flex-direction:column;align-items:flex-start;padding:0 20px;}
+            .banner h1{font-size:30px;}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 导航 -->
+<header>
+    <div class="container head-wrap">
+        <div class="logo"><img src="logo.png" alt="唐瑞家具"></div>
+        <ul class="nav">
+            <li><a href="#home" class="zh">首页</a><a href="#home" class="en">Home</a></li>
+            <li><a href="#about" class="zh">关于唐瑞家具</a><a href="#about" class="en">About Us</a></li>
+            <li><a href="#service" class="zh">服务领域</a><a href="#service" class="en">Services</a></li>
+            <li><a href="#case" class="zh">定制案例</a><a href="#case" class="en">Projects</a></li>
+            <li><a href="#contact" class="zh">联系我们</a><a href="#contact" class="en">Contact</a></li>
+            <li><a href="https://www.tanrui.net" target="_blank" class="zh">唐瑞商务</a><a href="https://www.tanrui.net" target="_blank" class="en">Tanrui Business</a></li>
+        </ul>
+        <button class="lang" id="langBtn">English</button>
+    </div>
+</header>
+
+<!-- BANNER -->
+<section class="banner" id="home">
+    <div class="container">
+        <h1 class="zh">唐瑞家具 · 现代商用工程家具定制</h1>
+        <h1 class="en">Tangrui Furniture · Modern Commercial Furniture Customization</h1>
+        <p class="zh">办公 | 学校 | 医疗 | 公寓 | 母婴室 一站式全屋家具解决方案</p>
+        <p class="en">Office | School | Medical | Apartment | Maternity Room One-stop Furniture Solution</p>
+        <a href="#contact" class="banner-btn zh">立即咨询</a>
+        <a href="#contact" class="banner-btn en">Inquiry Now</a>
+    </div>
+</section>
+
+<!-- 关于唐瑞 -->
+<section class="about" id="about">
+    <div class="container">
+        <h2 class="sec-title zh">关于唐瑞家具</h2>
+        <h2 class="sec-title en">About Tangrui Furniture</h2>
+        <div class="about-row">
+            <img src="https://picsum.photos/id/177/800/600" alt="唐瑞家具" class="about-img">
+            <div class="about-text">
+                <p class="zh">唐瑞家具是唐瑞商务旗下专业工程家具品牌，集设计、生产、销售、安装、售后于一体，服务覆盖全国及海外市场。</p>
+                <p class="en">Tangrui Furniture is a professional project furniture brand under Tanrui Business, integrating design, production, sales, installation and after-sales service, serving China and overseas markets.</p>
+                <p class="zh">我们专注为办公、教育、医疗、公寓、公共空间提供高品质、环保、耐用的工程家具解决方案，以快速配置、高效交付、完善服务为核心优势，为各类商用工程项目提供一站式落地服务。</p>
+                <p class="en">We focus on providing high-quality, environmentally friendly and durable project furniture solutions for offices, education, medical treatment, apartments and public spaces. With rapid configuration, efficient delivery and perfect service as core advantages, we provide one-stop services for various commercial projects.</p>
+                <p class="zh">公司拥有成熟供应链体系与专业团队，可快速响应客户需求，确保项目高效、准时、高质量完成。</p>
+                <p class="en">The company has a mature supply chain system and professional team, which can quickly respond to customer needs and ensure efficient, on-time and high-quality project completion.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 服务领域 -->
+<section class="section" id="service">
+    <div class="container">
+        <h2 class="sec-title zh">服务领域</h2>
+        <h2 class="sec-title en">Our Services</h2>
+        <p class="sec-desc zh">六大核心服务，满足各类商用工程需求</p>
+        <p class="sec-desc en">Six Core Services to Meet All Commercial Project Needs</p>
+        
+        <div class="service-grid">
+            <div class="service-card">
+                <img class="service-img" src="https://picsum.photos/id/1048/800/600" alt="办公桌椅">
+                <div class="service-text">
+                    <h3 class="zh">办公家具定制</h3>
+                    <h3 class="en">Office Furniture</h3>
+                    <p class="zh">企业办公整体空间规划、设计、生产、安装一站式服务</p>
+                    <p class="en">One-stop service for overall office space planning, design, production and installation</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-img" src="https://picsum.photos/id/1079/800/600" alt="学生桌椅">
+                <div class="service-text">
+                    <h3 class="zh">学校家具定制</h3>
+                    <h3 class="en">School Furniture</h3>
+                    <p class="zh">教室、图书馆、实验室、宿舍教育空间全套家具</p>
+                    <p class="en">Complete furniture for classrooms, libraries, laboratories and dormitories</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-img" src="https://picsum.photos/id/1057/800/600" alt="医院床椅">
+                <div class="service-text">
+                    <h3 class="zh">医疗家具定制</h3>
+                    <h3 class="en">Medical Furniture</h3>
+                    <p class="zh">医院、康养中心专业医疗级环保安全家具</p>
+                    <p class="en">Professional medical-grade environmentally friendly and safe furniture</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-img" src="https://picsum.photos/id/1060/800/600" alt="公寓床桌">
+                <div class="service-text">
+                    <h3 class="zh">公寓家具定制</h3>
+                    <h3 class="en">Apartment Furniture</h3>
+                    <p class="zh">人才公寓、酒店公寓、长租公寓标准化成套家具</p>
+                    <p class="en">Standard complete furniture for talent apartments and hotel apartments</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-img" src="https://picsum.photos/id/1059/800/600" alt="母婴室家具">
+                <div class="service-text">
+                    <h3 class="zh">母婴室家具定制</h3>
+                    <h3 class="en">Maternity Room Furniture</h3>
+                    <p class="zh">商场、医院、办公楼专业母婴室全套家具</p>
+                    <p class="en">Complete furniture for professional maternity rooms in public places</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-img" src="https://picsum.photos/id/1068/800/600" alt="家具拆装">
+                <div class="service-text">
+                    <h3 class="zh">家具拆装与回收</h3>
+                    <h3 class="en">Furniture Assembly & Recycling</h3>
+                    <p class="zh">搬迁拆装、旧家具回收、翻新处理、环保处置</p>
+                    <p class="en">Moving, assembly, recycling, renovation and environmental treatment</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 工程定制案例 -->
+<section class="case" id="case">
+    <div class="container">
+        <h2 class="sec-title zh">工程定制案例</h2>
+        <h2 class="sec-title en">Project Cases</h2>
+        <p class="sec-desc zh">真实项目落地，覆盖核心场景</p>
+        <p class="sec-desc en">Real Projects, Covering Core Scenarios</p>
+        <div class="case-grid">
+            <div class="case-card">
+                <img class="case-img" src="https://picsum.photos/id/1048/800/500" alt="办公案例">
+                <div class="case-text">
+                    <h4 class="zh">办公家具定制案例</h4>
+                    <h4 class="en">Office Furniture Project</h4>
+                    <p class="zh">大型企业办公楼整体家具配套项目</p>
+                    <p class="en">Complete furniture for large enterprise office buildings</p>
+                </div>
+            </div>
+            <div class="case-card">
+                <img class="case-img" src="https://picsum.photos/id/1079/800/500" alt="学校案例">
+                <div class="case-text">
+                    <h4 class="zh">学校家具定制案例</h4>
+                    <h4 class="en">School Furniture Project</h4>
+                    <p class="zh">公立中小学教室+宿舍家具配套</p>
+                    <p class="en">Furniture for public school classrooms and dormitories</p>
+                </div>
+            </div>
+            <div class="case-card">
+                <img class="case-img" src="https://picsum.photos/id/1059/800/500" alt="母婴案例">
+                <div class="case-text">
+                    <h4 class="zh">母婴室家具定制案例</h4>
+                    <h4 class="en">Maternity Room Project</h4>
+                    <p class="zh">商场+医院+办公楼母婴室全套定制</p>
+                    <p class="en">Complete customization for shopping malls, hospitals and offices</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 企业优势 -->
+<section class="advantage">
+    <div class="container">
+        <h2 class="sec-title zh">企业优势</h2>
+        <h2 class="sec-title en">Our Advantages</h2>
+        <p class="sec-desc zh">快速配置 · 高效交付 · 专业服务</p>
+        <p class="sec-desc en">Fast Configuration · Efficient Delivery · Professional Service</p>
+        <div class="adv-grid">
+            <div class="adv-item">
+                <i class="fas fa-bolt"></i>
+                <h4 class="zh">快速配置</h4>
+                <h4 class="en">Fast Configuration</h4>
+                <p class="zh">方案快速设计，产品快速配置，高效响应需求</p>
+                <p class="en">Fast design & configuration, efficient response</p>
+            </div>
+            <div class="adv-item">
+                <i class="fas fa-palette"></i>
+                <h4 class="zh">专业定制</h4>
+                <h4 class="en">Professional Customization</h4>
+                <p class="zh">一对一空间设计，满足各类项目场景需求</p>
+                <p class="en">One-to-one design for various project scenarios</p>
+            </div>
+            <div class="adv-item">
+                <i class="fas fa-leaf"></i>
+                <h4 class="zh">环保材质</h4>
+                <h4 class="en">Eco-friendly Materials</h4>
+                <p class="zh">环保板材，安全无异味，符合国内外标准</p>
+                <p class="en">Safe, non-toxic, meets international standards</p>
+            </div>
+            <div class="adv-item">
+                <i class="fas fa-tools"></i>
+                <h4 class="zh">一站式服务</h4>
+                <h4 class="en">One-stop Service</h4>
+                <p class="zh">设计+生产+安装+售后，全流程无忧落地</p>
+                <p class="en">Design, production, installation & after-sales service</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 联系我们 -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span class="zh">13794302166（微信同号）</span>
+            <span class="en">+86 13794302166 (WeChat)</span>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@tanrui.net</span>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="zh">中国 广州 增城</span>
+            <span class="en">Zengcheng, Guangzhou, China</span>
+        </div>
+    </div>
+</section>
+
+<!-- 品牌联动 -->
+<div class="brand-link">
+    <div class="container">
+        <p class="zh">旗下品牌：<a href="https://www.tanrui.net" target="_blank">唐瑞商务</a> | <a href="https://www.ip.tanrui.net" target="_blank">唐瑞知产</a> | <a href="javascript:;">唐瑞家具</a></p>
+        <p class="en">Brands: <a href="https://www.tanrui.net" target="_blank">Tanrui Business</a> | <a href="https://www.ip.tanrui.net" target="_blank">Tanrui IP</a> | <a href="javascript:;">Tangrui Furniture</a></p>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer>
+    <div class="container">
+        <p>© 2025 唐瑞商务服务有限公司 版权所有 | 匠心定制家具，品质铸就品牌，家具服务解决方案提供商。</p>
+    </div>
+</footer>
+
+<script>
+    let isEn = false;
+    const btn = document.getElementById('langBtn');
+    btn.addEventListener('click',()=>{
+        isEn = !isEn;
+        if(isEn){
+            document.querySelectorAll('.zh').forEach(i=>i.style.display='none');
+            document.querySelectorAll('.en').forEach(i=>i.style.display='block');
+            btn.innerText = '中文';
+            document.title = "Tangrui Furniture | Commercial Project Furniture Customization";
+        }else{
+            document.querySelectorAll('.zh').forEach(i=>i.style.display='block');
+            document.querySelectorAll('.en').forEach(i=>i.style.display='none');
+            btn.innerText = 'English';
+            document.title = "唐瑞家具 | 商用工程家具定制专家";
+        }
+    })
+</script>
+</body>
+</html>
